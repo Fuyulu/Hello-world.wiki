@@ -28,7 +28,7 @@
 | 轻量应用服务器 | 60元/月（1vCPU 1GB 1Mbps 20GB[ssd]）                   | 服务器和数据库在同一台VM, 均无主备容灾，同时该规格的主机本身性能弱 |
 | 函数计算       | 大约1元/月（sqlite3 版本)<br>大约26元/月（mysql 版本） | 高 （此处应给出合理的解释）                                  |
 
-[函数计算完整费用详情](https://help.aliyun.com/document_detail/137980.html) |[NAS 定价](https://www.alibabacloud.com/zh/product/nas/pricing?spm=a2c4g.11186623.2.24.25d555808UcbUI)
+[函数计算完整费用详情](https://help.aliyun.com/document_detail/137980.html) | [NAS 定价](https://www.alibabacloud.com/zh/product/nas/pricing?spm=a2c4g.11186623.2.24.25d555808UcbUI)
 
 综上所述，在低成本网站应用中，函数计算具有明显的成本优势。当业务规模扩大需要切换至高性能网站时，并没有技术成本（可能需要更换更强的关系型数据库）。通过预付费，财务成本增长也可以平滑过渡。
 >说明：切换高性能网站请参考文末FAQ 问题1。
