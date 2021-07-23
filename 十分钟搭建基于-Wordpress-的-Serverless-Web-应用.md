@@ -248,7 +248,7 @@ fun nas ls nas:///mnt/auto/
 
 ## 常见问题
 
-1. 函数计算能开发高性能高可用网站吗？
+1.函数计算能开发高性能高可用网站吗？
    
   可以，使用函数计算的[单实例多并发功能](https://help.aliyun.com/document_detail/144586.html?spm=a2c4g.11186623.2.38.25d55580oHciWL)，并选择高性能数据库（比如[云数据库PolarDB](https://help.aliyun.com/product/58609.html?spm=a2c4g.11186623.2.39.25d55580LH4748)）。
 
@@ -262,17 +262,17 @@ fun nas ls nas:///mnt/auto/
 >
 >[使用OSS对Wordpress进行图片动静分离](https://yq.aliyun.com/articles/2996)
 
-2. 使用低成本 sqlite3 版本的网站， 冷启动第一次打开很慢怎么办？
+2.使用低成本 sqlite3 版本的网站， 冷启动第一次打开很慢怎么办？
    
   用一个 timer trigger 的函数 keep warm。
 
-3. 使用低成本 sqlite3 版本的网站， 能支持多大的qps？
+3.使用低成本 sqlite3 版本的网站， 能支持多大的qps？
    
   由 sqlite3 数据库性能决定，以下为压测结果案例：![image](https://yqfile.alicdn.com/55efd81ee20d5133fd82c6a5401037bb836ff0ee.png)
 
 每次压力增大时候，都有些冷启动比较慢的情况，但是支持从压测结果来看支持 50 QPS 是没有疑问的，足够支持一些中小网站。
 
-4. 使用其他语言基于函数计算开发 serverless 网站可以吗？
+4.使用其他语言基于函数计算开发 serverless 网站可以吗？
    
   可以， 比如 python: [https://yq.aliyun.com/articles/603249](https://yq.aliyun.com/articles/603249?spm=a2c4g.11186623.2.47.25d555807A8s0f) , 或者直接使用 custom runtime， 内置了 java、python 和 node, 请参考[Custom Runtime 用户手册](https://help.aliyun.com/document_detail/132044.html?spm=a2c4g.11186623.2.48.25d555807A8s0f) , [Custom Runtime 使用集锦](https://yq.aliyun.com/articles/728321?spm=a2c4g.11186623.2.49.25d555807A8s0f)。
 
