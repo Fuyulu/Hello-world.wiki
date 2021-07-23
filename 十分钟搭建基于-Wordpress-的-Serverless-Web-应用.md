@@ -274,5 +274,5 @@ fun nas ls nas:///mnt/auto/
 
 4. 使用其他语言基于函数计算开发 serverless 网站可以吗？
    
-可以， 比如 python: [https://yq.aliyun.com/articles/603249](https://yq.aliyun.com/articles/603249?spm=a2c4g.11186623.2.47.25d555807A8s0f) , 或者直接使用 custom runtime， 内置了 java、python 和 node, [Custom Runtime 用户手册](https://help.aliyun.com/document_detail/132044.html?spm=a2c4g.11186623.2.48.25d555807A8s0f) , [Custom Runtime 使用集锦](https://yq.aliyun.com/articles/728321?spm=a2c4g.11186623.2.49.25d555807A8s0f)。
+可以， 比如 python: [https://yq.aliyun.com/articles/603249](https://yq.aliyun.com/articles/603249?spm=a2c4g.11186623.2.47.25d555807A8s0f) , 或者直接使用 custom runtime， 内置了 java、python 和 node, 请参考[Custom Runtime 用户手册](https://help.aliyun.com/document_detail/132044.html?spm=a2c4g.11186623.2.48.25d555807A8s0f) , [Custom Runtime 使用集锦](https://yq.aliyun.com/articles/728321?spm=a2c4g.11186623.2.49.25d555807A8s0f)。
 
