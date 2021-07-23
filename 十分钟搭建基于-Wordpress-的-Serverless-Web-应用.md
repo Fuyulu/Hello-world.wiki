@@ -12,6 +12,7 @@
   * 操作步骤
 * FAQ
 
+相关参考文档:[十分钟上线-函数计算玩转 WordPress](https://yq.aliyun.com/articles/640912)
 ## Serveless 应用概述
 
 ### 解决方案模型
