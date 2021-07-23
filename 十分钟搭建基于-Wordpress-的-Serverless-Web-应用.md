@@ -40,10 +40,10 @@
 在具体操作部署之前， 先简单梳理一遍函数计算运行 PHP 框架原理。
 
 ### 传统服务器 PHP 运行原理
-
+原理示意图：
 ![img](http://ata2-img.cn-hangzhou.img-pub.aliyun-inc.com/732e92e40562708356353ce5e3bca844.png)
 
-Nginx 示意图:
+Nginx代码示例:
 
 ![img](http://ata2-img.cn-hangzhou.img-pub.aliyun-inc.com/6a7b8d30248da69d769b57cc55628d9a.png)
 
