@@ -32,7 +32,7 @@
 [函数计算完整费用详情](https://help.aliyun.com/document_detail/137980.html) | [NAS 定价](https://www.alibabacloud.com/zh/product/nas/pricing?spm=a2c4g.11186623.2.24.25d555808UcbUI)
 
 综上所述，在低成本网站应用中，函数计算具有明显的成本优势。当业务规模扩大需要切换至高性能网站时，并没有技术成本（可能需要更换更强的关系型数据库）。通过预付费，财务成本增长也可以平滑过渡。
->说明：切换高性能网站请参考文末FAQ 问题1。
+>说明：切换高性能网站请参考文末[FAQ](https://github.com/Fuyulu/Hello-world/wiki/%E5%8D%81%E5%88%86%E9%92%9F%E6%90%AD%E5%BB%BA%E5%9F%BA%E4%BA%8E-Wordpress-%E7%9A%84-Serverless-Web-%E5%BA%94%E7%94%A8#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98) 问题1。
 
 
 ## 函数计算运行 PHP 框架原理
