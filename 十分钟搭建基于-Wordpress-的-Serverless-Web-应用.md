@@ -195,7 +195,7 @@ fun nas init
 fun nas info
 ```
 
->fun nas init: 初始化 NAS, 基于您的 .env 中的信息获取(已有满足条件的nas)或创建一个同region可用的nas
+>fun nas init: 初始化 NAS, 基于您的 .env 中的信息获取(已有满足条件的nas)或创建一个同region可用的nas。
 >如果你没有修改 templata.yml 中的配置 service名字， 那么则可以进入下一步； 如果有修改， 会在当前目录生成新的目录 .fun/nas/auto-default/{serviceName} (fun nas info 可以列出新的目录), 将默认目录下的 .fun/nas/auto-default/fc-wp-sqlite/wordpress 的wordpress目录拷贝到 .fun/nas/auto-default/{serviceName} 下， 同时可以删除目录 .fun/nas/auto-default/fc-wp-sqlite/wordpress。
 
   2. 本地完成安装过程， 初始化 sqlite3 数据库
@@ -210,7 +210,7 @@ fun nas info
 
 >linux/mac : vim /etc/hosts
 >windows7: C:\Windows\System32\drivers\etc
->其中 hz.mofangdegisn.cn 是您预先准备的域名
+>其中 hz.mofangdegisn.cn 是您预先准备的域名。
 
   * 通过浏览器输入 hz.mofangdegisn.cn， 这个时候没有mysql数据库设置页面，完成 wordpress 安装过程。
 
@@ -218,7 +218,7 @@ fun nas info
 
   * 回退 host 文件的修改
 
->注意: 中间修改 host 的目的是初始化 sqlite3 数据库的时候,base site url 是提前准备的域名，而不是 127.0.0.1.
+>注意: 中间修改 host 的目的是初始化 sqlite3 数据库的时候,base site url 是提前准备的域名，而不是 127.0.0.1 。
 
   3. 上传 wordpress 网站到 NAS
 
@@ -227,17 +227,17 @@ fun nas sync
 fun nas ls nas:///mnt/auto/
 ```
 
->`fun nas sync`:将本地 NAS 中的内容（.fun/nas/auto-default/fc-wp-sqlite）上传到 NAS 中的 fc-wp-sqlite 目录
->`fun nas ls nas`:///mnt/auto/: 查看我们是否已经正确将文件上传到了 NAS
+>`fun nas sync`:将本地 NAS 中的内容（.fun/nas/auto-default/fc-wp-sqlite）上传到 NAS 中的 fc-wp-sqlite 目录。
+>`fun nas ls nas`:///mnt/auto/: 查看我们是否已经正确将文件上传到了 NAS。
 
 #### **步骤四：部署函数到FC平台**
 
 按以下步骤将函数部署到云平台：
 
-  1. 修改 index.php 中的 $host 中的值
-  2. 修改 template.yml LogConfig 中的 Project, 任意取一个不会重复的名字即可
-  3. 修改 template.yml 自定义域名为自己提前准备好的域名
-  4. 执行 `fun deploy`
+  1. 修改 index.php 中的 $host 中的值。
+  2. 修改 template.yml LogConfig 中的 Project, 任意取一个不会重复的名字即可。
+  3. 修改 template.yml 自定义域名为自己提前准备好的域名。
+  4. 执行 `fun deploy`。
 
 完成上述全部过程后，登陆[控制台](https://fc.console.aliyun.com)可以看到 service 和函数已经创建成功，并且 service 也已经正确配置。
 通过浏览器打开自己之前配置的域名，比如本操作实例中的hz.mofangdegisn.cn。
@@ -248,7 +248,8 @@ fun nas ls nas:///mnt/auto/
 ## 常见问题
 
 1. 函数计算能开发高性能高可用网站吗？
-   可以，使用函数计算的[单实例多并发功能](https://help.aliyun.com/document_detail/144586.html?spm=a2c4g.11186623.2.38.25d55580oHciWL)，并选择高性能数据库（比如[云数据库PolarDB](https://help.aliyun.com/product/58609.html?spm=a2c4g.11186623.2.39.25d55580LH4748)）。
+   
+可以，使用函数计算的[单实例多并发功能](https://help.aliyun.com/document_detail/144586.html?spm=a2c4g.11186623.2.38.25d55580oHciWL)，并选择高性能数据库（比如[云数据库PolarDB](https://help.aliyun.com/product/58609.html?spm=a2c4g.11186623.2.39.25d55580LH4748)）。
 
 如有必要还可以添加以下优化：
 
@@ -261,13 +262,16 @@ fun nas ls nas:///mnt/auto/
 >[使用OSS对Wordpress进行图片动静分离](https://yq.aliyun.com/articles/2996)
 
 2. 使用低成本 sqlite3 版本的网站， 冷启动第一次打开很慢怎么办？
-   用一个 timer trigger 的函数 keep warm。
+   
+用一个 timer trigger 的函数 keep warm。
 
 3. 使用低成本 sqlite3 版本的网站， 能支持多大的qps？
-   由 sqlite3 数据库性能决定，以下为压测结果案例：![image](https://yqfile.alicdn.com/55efd81ee20d5133fd82c6a5401037bb836ff0ee.png)
+   
+由 sqlite3 数据库性能决定，以下为压测结果案例：![image](https://yqfile.alicdn.com/55efd81ee20d5133fd82c6a5401037bb836ff0ee.png)
 
 每次压力增大时候，都有些冷启动比较慢的情况，但是支持从压测结果来看支持 50 QPS 是没有疑问的，足够支持一些中小网站。
 
 4. 使用其他语言基于函数计算开发 serverless 网站可以吗？
-   可以， 比如 python: [https://yq.aliyun.com/articles/603249](https://yq.aliyun.com/articles/603249?spm=a2c4g.11186623.2.47.25d555807A8s0f) , 或者直接使用 custom runtime， 内置了 java、python 和 node, [Custom Runtime 用户手册](https://help.aliyun.com/document_detail/132044.html?spm=a2c4g.11186623.2.48.25d555807A8s0f) , [Custom Runtime 使用集锦](https://yq.aliyun.com/articles/728321?spm=a2c4g.11186623.2.49.25d555807A8s0f)
+   
+可以， 比如 python: [https://yq.aliyun.com/articles/603249](https://yq.aliyun.com/articles/603249?spm=a2c4g.11186623.2.47.25d555807A8s0f) , 或者直接使用 custom runtime， 内置了 java、python 和 node, [Custom Runtime 用户手册](https://help.aliyun.com/document_detail/132044.html?spm=a2c4g.11186623.2.48.25d555807A8s0f) , [Custom Runtime 使用集锦](https://yq.aliyun.com/articles/728321?spm=a2c4g.11186623.2.49.25d555807A8s0f)
 
