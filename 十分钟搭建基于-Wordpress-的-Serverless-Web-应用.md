@@ -165,7 +165,7 @@ Wordpress 演示账号：
 
 根据所选数据库参考不同操作步骤：
 
-**使用 mysql 数据库**
+**使用 mysql 数据库：**
 
   1. 进入目录 fc-wp-mysql
 
@@ -186,7 +186,7 @@ fun nas 1s nas:///mnt/auto/
 >fun nas sync: 将本地 NAS 中的内容（.fun/nas/auto-default/fc-wp-mysql）上传到 NAS 中的 fc-wp-mysql 目录。
 >fun nas ls nas:///mnt/auto/: 查看我们是否已经正确将文件上传到了 NAS。
 
-**使用 sqlite3 数据库**
+**使用 sqlite3 数据库：**
 
   1. 进入目录 fc-wp-sqlite
 
