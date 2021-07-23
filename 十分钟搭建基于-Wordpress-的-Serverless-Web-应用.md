@@ -42,7 +42,7 @@
 
 ![img](http://ata2-img.cn-hangzhou.img-pub.aliyun-inc.com/732e92e40562708356353ce5e3bca844.png)
 
-Nginx 示意图
+Nginx 示意图:
 
 ![img](http://ata2-img.cn-hangzhou.img-pub.aliyun-inc.com/6a7b8d30248da69d769b57cc55628d9a.png)
 
@@ -54,9 +54,9 @@ Nginx 示意图
 
 说明：
 
-* 函数计算的执行环境实例相当于传统 web 服务的 Apache/Nginx
-* 用户函数相当于实现 Apache/Nginx 的 conf 中 location
-* 用户将 web 网站部署在 NAS，然后挂载 NAS 到函数的执行环境，比如下文的`/mnt/auto`目录（此处建立索引）
+* 函数计算的执行环境实例相当于传统 web 服务的 Apache/Nginx。
+* 用户函数相当于实现 Apache/Nginx 的 conf 中 location。
+* 用户将 web 网站部署在 NAS，然后挂载 NAS 到函数的执行环境，比如下文的`/mnt/auto`目录（此处建立索引）。
 * Wordpress 入口函数代码:
 
 ```
@@ -112,18 +112,19 @@ function handler($request, $context): Response
 
 其中函数计算为用户提供了一个 `$GLOBALS['fcPhpCgiProxy']` 对象用来和 php-fpm 进行交互，对PHP 工程中的 php 文件进行解析，该对象提供了两个重要的接口:
 
-* requestPhpCgi
+  * requestPhpCgi
 
 ```
 1. requestPhpCgi($request, $docRoot, $phpFile = "index.php", $fastCgiParams = [], $options = [])
 ```
 
-
-  * $request: 跟 php http invoke 入口的参数一致
-  * $docRoot: Web 工程的根目录
-  * $phpFile: 用于拼接 cgi 参数中的 SCRIPT_FILENAME 的默认参数
-  * $fastCgiParams: 函数计算内部尽量根据 $request给您构造 default cgi params, 但是如果您不是想要的，可以使用$fastCgiParams覆盖一些参数 (reference: cgi)
-  * $options: array类型，可选参数， debug_show_cgi_params 设为 true ，会打印每次请求 php 解析时候的 cgi 参数， 默认为 false ；readWriteTimeout 设置解析的时间， 默认为 5 秒
+内容|解释
+----|------
+$request|跟 php http invoke 入口的参数一致
+$docRoot|Web 工程的根目录
+$phpFile|用于拼接 cgi 参数中的 SCRIPT_FILENAME 的默认参数
+$fastCgiParams|函数计算内部尽量根据 $request给您构造 default cgi params, 但是如果您不是想要的，可以使用$fastCgiParams覆盖一些参数 (reference: cgi)
+$options|array类型，可选参数， debug_show_cgi_params 设为 true ，会打印每次请求 php 解析时候的 cgi 参数， 默认为 false ；readWriteTimeout 设置解析的时间， 默认为 5 秒
 
 如果您有兴趣， 可以了解下函数计算 PHP Runtime:
 
@@ -160,13 +161,13 @@ Wordpress 演示账号：
 
 #### **步骤三：根据需要使用的数据库进入不同的目录**
 
-选择 mysql 或者 sqlite3 数据库，复制 .env_example 文件为 .env, 修改 .env 中的信息为自己的信息。
+选择 mysql 或者 sqlite3 数据库，复制.env_example 文件重命名为.env, 修改.env文件中的信息为自己的信息。
 
 根据所选数据库参考不同操作步骤：
 
 **使用 mysql 数据库**
 
-    1. 进入目录 fc-wp-mysql
+  1. 进入目录 fc-wp-mysql
 
 ```
 fun nas init
@@ -175,7 +176,7 @@ fun nas info
 
 >fun nas init: 初始化 NAS, 基于您的 .env 中的信息获取(已有满足条件的nas)或创建一个同region可用的nas如果你没有修改 templata.yml 中的配置 service名字， 那么则可以进入下一步；如果有修改，会在当前目录生成新的目录 .fun/nas/auto-default/{serviceName} (fun nas info 可以列出新的目录), 将默认目录下的 .fun/nas/auto-default/fc-wp-mysql/wordpress 的wordpress目录拷贝到 .fun/nas/auto-default/{serviceName} 下，同时可以删除目录 .fun/nas/auto-default/fc-wp-mysql/wordpress。
 
-    2. 上传 wordpress 网站到 NAS
+  2. 上传 wordpress 网站到 NAS
 
 ```
 fun nas sync
@@ -187,7 +188,7 @@ fun nas 1s nas:///mnt/auto/
 
 **使用 sqlite3 数据库**
 
-    1. 进入目录 fc-wp-sqlite
+  1. 进入目录 fc-wp-sqlite
 
 ```
 fun nas init
@@ -197,7 +198,7 @@ fun nas info
 >fun nas init: 初始化 NAS, 基于您的 .env 中的信息获取(已有满足条件的nas)或创建一个同region可用的nas
 >如果你没有修改 templata.yml 中的配置 service名字， 那么则可以进入下一步； 如果有修改， 会在当前目录生成新的目录 .fun/nas/auto-default/{serviceName} (fun nas info 可以列出新的目录), 将默认目录下的 .fun/nas/auto-default/fc-wp-sqlite/wordpress 的wordpress目录拷贝到 .fun/nas/auto-default/{serviceName} 下， 同时可以删除目录 .fun/nas/auto-default/fc-wp-sqlite/wordpress。
 
-    2. 本地完成安装过程， 初始化 sqlite3 数据库
+  2. 本地完成安装过程， 初始化 sqlite3 数据库
 
   * 在目录 .fun/nas/auto-default/fc-wp-sqlite/wordpress 中输入命令：
 
@@ -219,7 +220,7 @@ fun nas info
 
 >注意: 中间修改 host 的目的是初始化 sqlite3 数据库的时候,base site url 是提前准备的域名，而不是 127.0.0.1.
 
-    3. 上传 wordpress 网站到 NAS
+  3. 上传 wordpress 网站到 NAS
 
 ```
 fun nas sync
@@ -233,10 +234,10 @@ fun nas ls nas:///mnt/auto/
 
 按以下步骤将函数部署到云平台：
 
-    1. 修改 index.php 中的 $host 中的值
-    2. 修改 template.yml LogConfig 中的 Project, 任意取一个不会重复的名字即可
-    3. 修改 template.yml 自定义域名为自己提前准备好的域名
-    4. 执行 `fun deploy`
+  1. 修改 index.php 中的 $host 中的值
+  2. 修改 template.yml LogConfig 中的 Project, 任意取一个不会重复的名字即可
+  3. 修改 template.yml 自定义域名为自己提前准备好的域名
+  4. 执行 `fun deploy`
 
 完成上述全部过程后，登陆[控制台](https://fc.console.aliyun.com)可以看到 service 和函数已经创建成功，并且 service 也已经正确配置。
 通过浏览器打开自己之前配置的域名，比如本操作实例中的hz.mofangdegisn.cn。
